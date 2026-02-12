@@ -1,0 +1,209 @@
+:root {
+    --bg-dark: #121420;
+    --bg-card: #1b2432;
+    --primary: #4cc9f0;
+    --accent: #4361ee;
+    --success: #2ec4b6;
+    --danger: #e63946;
+    --warning: #ffbd00;
+    --text-main: #ffffff;
+    --text-muted: #a0a0a0;
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    overflow: hidden; /* Prevent scrolling during game */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.screen {
+    width: 100%;
+    max-width: 800px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: opacity 0.3s ease;
+}
+
+.screen.hidden {
+    display: none;
+    opacity: 0;
+}
+
+.screen.active {
+    display: flex;
+    opacity: 1;
+}
+
+h1 { font-size: 2.5rem; margin-bottom: 0.5rem; color: var(--primary); }
+.subtitle { color: var(--text-muted); margin-bottom: 2rem; }
+
+.container {
+    text-align: center;
+    background: var(--bg-card);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    width: 100%;
+}
+
+.instructions {
+    text-align: left;
+    background: rgba(255,255,255,0.05);
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+}
+.instructions ul { padding-left: 1.5rem; margin-top: 0.5rem; }
+.instructions li { margin-bottom: 0.5rem; }
+
+/* BUTTONS */
+button {
+    cursor: pointer;
+    border: none;
+    font-size: 1rem;
+    padding: 12px 24px;
+    border-radius: 8px;
+    transition: transform 0.1s, opacity 0.2s;
+    font-weight: bold;
+}
+button:active { transform: scale(0.98); }
+button:hover { opacity: 0.9; }
+
+.btn-primary { background: var(--accent); color: white; width: 100%; font-size: 1.2rem; }
+.btn-secondary { background: #555; color: white; }
+.btn-action { width: 48%; padding: 20px; font-size: 1.1rem; }
+.btn-ok { background: var(--success); color: #004d40; }
+.btn-danger { background: var(--danger); color: white; }
+
+/* HUD */
+.game-hud {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px 0;
+    margin-bottom: 10px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 8px;
+    align-items: center;
+}
+.hud-item { padding: 0 15px; text-align: center; }
+.hud-item.grow { flex-grow: 1; }
+.label { display: block; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; }
+#level-display, #score-display { font-size: 1.2rem; font-weight: bold; color: var(--primary); }
+
+.timer-bar {
+    height: 10px;
+    background: #333;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-top: 5px;
+    width: 100%;
+}
+#timer-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 100%;
+    transition: width 1s linear, background-color 0.3s;
+}
+
+/* PRESCRIPTION CARD */
+.prescription-card {
+    background: var(--bg-card);
+    width: 100%;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: row; /* Desktop default */
+    gap: 20px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+    margin-bottom: 20px;
+    flex-grow: 1;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.patient-info, .medication-list { flex: 1; }
+.patient-info { border-right: 1px solid rgba(255,255,255,0.1); padding-right: 20px; }
+h3 { color: var(--primary); margin-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 5px; }
+
+#patient-data p { margin-bottom: 8px; font-size: 0.95rem; }
+#patient-data strong { color: var(--text-muted); }
+
+.tags-container { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+.tag {
+    background: rgba(67, 97, 238, 0.2);
+    color: #aecbfa;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    border: 1px solid rgba(67, 97, 238, 0.5);
+}
+
+.medication-list ul { list-style: none; }
+.med-item {
+    background: rgba(255,255,255,0.03);
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    border-left: 3px solid var(--accent);
+}
+.med-name { font-weight: bold; display: block; margin-bottom: 4px; color: var(--text-main); }
+.med-details { font-size: 0.85rem; color: var(--text-muted); }
+
+/* FOOTER ACTIONS */
+.game-actions {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* MODAL & OVERLAY */
+.modal, .overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+.modal-content, .feedback-content {
+    background: var(--bg-card);
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 600px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 0 50px rgba(0,0,0,0.8);
+}
+.grid-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    margin: 20px 0;
+}
+.btn-option {
+    padding: 10px;
+    font-size: 0.9rem;
+    background: #333;
+    color: white;
+    border: 1px solid #444;
+}
+.btn-option:hover { background: #444; border-color: var(--primary); }
+
+.feedback-content h2 { font-size: 2rem; margin-bottom: 1rem; }
+.feedback-content p { font-size: 1.1rem; margin-bottom: 2rem; line-height: 1.5; color: #ddd; }
+
+/* UTILS */
+.hidden { display: none !important; }

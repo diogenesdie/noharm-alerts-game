@@ -1,0 +1,45 @@
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    /* Stack prescription card vertically on mobile */
+    .prescription-card {
+        flex-direction: column;
+        gap: 10px;
+        padding: 15px;
+    }
+
+    .patient-info {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding-right: 0;
+        padding-bottom: 15px;
+    }
+
+    .medication-list {
+        max-height: 250px;
+        overflow-y: auto;
+    }
+
+    .game-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .btn-action {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .grid-options {
+        grid-template-columns: repeat(2, 1fr);
+        /* 2 cols on mobile for alerts */
+    }
+}

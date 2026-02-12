@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alerta NoHarm - O Jogo</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="icon" href="assets/favicon.ico">
+</head>
+<body>
+
+    <!-- START SCREEN -->
+    <section id="start-screen" class="screen active">
+        <div class="container">
+            <h1>Alerta NoHarm 🏥</h1>
+            <p class="subtitle">Você consegue identificar todos os alertas clínicos?</p>
+            
+            <div class="instructions">
+                <h3>Como Jogar:</h3>
+                <ul>
+                    <li>💊 Analise as prescrições médicas.</li>
+                    <li>⚠️ Identifique erros, alergias ou interações.</li>
+                    <li>✅ Aprove prescrições seguras.</li>
+                </ul>
+            </div>
+
+            <button id="btn-start" class="btn-primary">Iniciar Turno ⏱️</button>
+            <footer>Inspirado na NoHarm.ai - Segurança na prescrição hospitalar</footer>
+        </div>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="game-screen" class="screen hidden">
+        <header class="game-hud">
+            <div class="hud-item">
+                <span class="label">Nível</span>
+                <span id="level-display">1</span>
+            </div>
+            <div class="hud-item grow">
+                <span class="label">Tempo</span>
+                <div class="timer-bar">
+                    <div id="timer-fill"></div>
+                </div>
+            </div>
+            <div class="hud-item">
+                <span class="label">Score</span>
+                <span id="score-display">0</span>
+            </div>
+            <div class="hud-item" id="lives-display">
+                ❤️❤️❤️
+            </div>
+        </header>
+
+        <main class="prescription-card" id="prescription-card">
+            <div class="patient-info">
+                <h3>👤 Paciente</h3>
+                <div id="patient-data">
+                    <!-- Injected by JS -->
+                </div>
+                <div id="patient-tags" class="tags-container">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+            
+            <div class="medication-list">
+                <h3>💊 Prescrição</h3>
+                <ul id="medications-list">
+                    <!-- Injected by JS -->
+                </ul>
+            </div>
+        </main>
+
+        <footer class="game-actions">
+            <button id="btn-ok" class="btn-action btn-ok">✓ Prescrição OK</button>
+            <button id="btn-alert" class="btn-action btn-danger">⚠ Tem Alerta!</button>
+        </footer>
+
+        <!-- ALERT SELECTION MODAL -->
+        <div id="alert-modal" class="modal hidden">
+            <div class="modal-content">
+                <h3>Qual é o alerta?</h3>
+                <div id="alert-options" class="grid-options">
+                    <!-- Buttons injected by JS -->
+                </div>
+                <button id="btn-cancel-alert" class="btn-secondary">Cancelar</button>
+            </div>
+        </div>
+
+        <!-- FEEDBACK OVERLAY -->
+        <div id="feedback-overlay" class="overlay hidden">
+            <div class="feedback-content">
+                <h2 id="feedback-title">ERRO!</h2>
+                <p id="feedback-message">Descrição do erro aqui.</p>
+                <button id="btn-next" class="btn-primary">Próxima ➔</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- GAME OVER SCREEN -->
+    <section id="game-over-screen" class="screen hidden">
+        <div class="container">
+            <h1>Fim de Plantão 🌙</h1>
+            <div class="stats-box">
+                <p>Score Final: <strong id="final-score">0</strong></p>
+                <p>Prescrições Corretas: <strong id="final-correct">0</strong></p>
+                <p>Erros Cometidos: <strong id="final-mistakes">0</strong></p>
+                <p>Precisão: <strong id="final-accuracy">0%</strong></p>
+            </div>
+            <h2 id="final-rank">Farmacêutico Sênior 🏆</h2>
+            <button id="btn-restart" class="btn-primary">Jogar Novamente 🔄</button>
+        </div>
+    </section>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
